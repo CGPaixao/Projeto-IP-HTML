@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indicadores Pro - Gestão de Indicadores Empresariais</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    body {
+        transition: background 0.5s, color 0.5s;
+    }
+
+    /* Hero */
+    .hero-bg {
+        background: linear-gradient(to right, rgba(102, 126, 234, 0.85), rgba(118, 75, 162, 0.85));
+    }
+
+    /* Botões */
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        font-weight: bold;
+        border-radius: 50px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-primary:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Flutuante hero */
+    .floating-img {
+        animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+    }
+
+    /* Fade-in */
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(15px);
+        animation: fadeInUp 0.6s forwards;
+    }
+    @keyframes fadeInUp {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Planos */
+    .plan-card {
+        border-radius: 1rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .plan-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+    }
+    .popular-badge {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #ffdd57;
+        color: #333;
+        font-weight: bold;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Dark Mode */
+    .dark-mode {
+        background: #1f2937 !important;
+        color: #f3f4f6 !important;
+    }
+    .dark-mode header { background: #111827 !important; }
+    .dark-mode .feature-card { background: #111827 !important; color: #f3f4f6 !important; }
+    .dark-mode .plan-card { color: #f3f4f6 !important; }
+    .dark-mode .btn-primary { color: #fff; }
+    .dark-mode .bg-gray-50 { background: #1f2937 !important; }
+    .dark-mode .bg-gray-800 { background: #111827 !important; }
+    .dark-mode .bg-gray-900 { background: #0f172a !important; }
+    .dark-mode .text-gray-600 { color: #d1d5db !important; }
+    .dark-mode .text-gray-400 { color: #9ca3af !important; }
+</style>
+</head>
+<body class="font-sans text-gray-900 transition-all duration-500">
+
+<!-- Header -->
+<header class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+        <div class="flex items-center">
+            <div class="w-10 h-10 mr-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
+                <span class="text-white font-bold text-xl">IP</span>
+            </div>
+            <h1 class="text-2xl font-bold text-gray-800">Indicadores Pro</h1>
+        </div>
+        <nav class="hidden md:flex space-x-8">
+            <a href="#hero" class="text-gray-600 hover:text-blue-600 transition">Início</a>
+            <a href="#features" class="text-gray-600 hover:text-blue-600 transition">Recursos</a>
+            <a href="#about" class="text-gray-600 hover:text-blue-600 transition">Sobre</a>
+            <a href="#contact" class="text-gray-600 hover:text-blue-600 transition">Contato</a>
+        </nav>
+        <div class="flex items-center space-x-4">
+            <!-- Dark Mode Toggle -->
+            <button id="dark-toggle" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                <svg id="dark-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path id="moon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.485-12.485l-.707.707M4.222 19.778l-.707.707M21 12h1M2 12H1m16.485 4.485l-.707-.707M4.222 4.222l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z" />
+                </svg>
+            </button>
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden pb-4">
+        <a href="#hero" class="block py-2 text-gray-600 hover:text-blue-600">Início</a>
+        <a href="#features" class="block py-2 text-gray-600 hover:text-blue-600">Recursos</a>
+        <a href="#about" class="block py-2 text-gray-600 hover:text-blue-600">Sobre</a>
+        <a href="#contact" class="block py-2 text-gray-600 hover:text-blue-600">Contato</a>
+    </div>
+</header>
+
+<!-- Hero + Planos -->
+<section id="hero" class="hero-bg text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center hero-flex justify-between">
+        <div class="text-left md:w-1/2">
+            <h2 class="text-3xl md:text-4xl font-extrabold fade-in-up" style="animation-delay:0.2s;">Gerencie Indicadores com Inteligência</h2>
+            <p class="text-lg md:text-xl mt-2 mb-4 fade-in-up" style="animation-delay:0.4s;">Acompanhe, analise e otimize seus KPI's com rapidez e precisão.</p>
+            <div class="flex flex-wrap gap-3 fade-in-up" style="animation-delay:0.6s;">
+                <button class="btn-primary px-5 py-2 text-sm md:text-base">Experimente Grátis</button>
+                <button class="bg-transparent border-2 border-white text-white px-5 py-2 rounded-full text-sm md:text-base hover:bg-white hover:text-gray-900 transition">Saiba Mais</button>
+            </div>
+        </div>
+        <div class="md:w-1/2 text-center">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/66edc7f0-050f-47a8-bea1-44549574d9a7.png" class="mx-auto floating-img w-48 md:w-64" alt="Dashboard interativo"/>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="plan-card relative bg-gradient-to-r from-blue-400 to-blue-600 p-6 text-white text-center fade-in-up" style="animation-delay:0.2s;">
+            <h3 class="text-xl font-bold mb-2">Plano Básico</h3>
+            <p class="text-3xl font-extrabold mb-2">R$49/mês</p>
+            <ul class="mb-4 space-y-1">
+                <li>📊 Dashboard essencial</li>
+                <li>📈 Até 5 KPIs</li>
+                <li>📄 Relatórios simples</li>
+            </ul>
+            <button class="btn-primary px-4 py-2 text-sm">Assinar</button>
+        </div>
+        <div class="plan-card relative bg-gradient-to-r from-purple-500 to-purple-700 p-6 text-white text-center fade-in-up" style="animation-delay:0.4s;">
+            <div class="popular-badge">Mais Popular</div>
+            <h3 class="text-xl font-bold mb-2">Plano Pro</h3>
+            <p class="text-3xl font-extrabold mb-2">R$99/mês</p>
+            <ul class="mb-4 space-y-1">
+                <li>📊 Dashboard completo</li>
+                <li>📈 Até 20 KPIs</li>
+                <li>📄 Relatórios avançados</li>
+                <li>🤝 Colaboração em equipe</li>
+            </ul>
+            <button class="btn-primary px-4 py-2 text-sm">Assinar</button>
+        </div>
+        <div class="plan-card relative bg-gradient-to-r from-green-400 to-green-600 p-6 text-white text-center fade-in-up" style="animation-delay:0.6s;">
+            <h3 class="text-xl font-bold mb-2">Plano Enterprise</h3>
+            <p class="text-3xl font-extrabold mb-2">Sob Consulta</p>
+            <ul class="mb-4 space-y-1">
+                <li>📊 Dashboard personalizado</li>
+                <li>📈 KPIs ilimitados</li>
+                <li>📄 Relatórios detalhados</li>
+                <li>🤝 Suporte prioritário</li>
+            </ul>
+            <button class="btn-primary px-4 py-2 text-sm">Fale Conosco</button>
+        </div>
+    </div>
+</section>
+
+<!-- Features, Contact, Footer (mantidos) -->
+<section id="features" class="bg-gray-50 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Por que escolher Indicadores Pro?</h3>
+            <p class="text-lg text-gray-600">Descubra como nossa plataforma revoluciona a gestão de indicadores para seu negócio.</p>
+        </div>
+        <div class="feature-grid grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="feature-card bg-white p-6 rounded-lg shadow-md fade-in-up" style="animation-delay:0.2s;">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                    <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2-2V7a2 2 0 012-2h2a2 2 0 002 2v2a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 012-2z"></path>
+                    </svg>
+                </div>
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Relatórios Automatizados</h4>
+                <p class="text-gray-600">Gere relatórios detalhados em segundos, com visualizações personalizáveis.</p>
+            </div>
+            <div class="feature-card bg-white p-6 rounded-lg shadow-md fade-in-up" style="animation-delay:0.4s;">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                    <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                    </svg>
+                </div>
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Análise Avançada</h4>
+                <p class="text-gray-600">Use IA para prever tendências e identificar padrões ocultos nos seus dados.</p>
+            </div>
+            <div class="feature-card bg-white p-6 rounded-lg shadow-md fade-in-up" style="animation-delay:0.6s;">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Colaboração em Tempo Real</h4>
+                <p class="text-gray-600">Atualize dados em tempo real para decisões coletivas eficazes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="bg-gray-800 text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h3 class="text-3xl md:text-4xl font-bold mb-4">Pronto para transformar sua gestão?</h3>
+        <p class="text-xl mb-8">Entre em contato conosco e descubra como o Indicadores Pro pode impulsionar seus resultados.</p>
+        <div class="flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-8">
+            <div>
+                <p>Email: contato@indicadorespro.com</p>
+                <p>Telefone: (11) 9999-8888</p>
+            </div>
+            <button class="btn-primary px-8 py-3">Fale Conosco</button>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-gray-900 text-gray-400 py-8 text-center">
+    <p>© 2025 Indicadores Pro. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+document.getElementById('menu-toggle').addEventListener('click', function() {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+});
+
+// Dark Mode Toggle
+const darkToggle = document.getElementById('dark-toggle');
+const body = document.body;
+darkToggle.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+});
+</script>
+</body>
+</html>
